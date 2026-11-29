@@ -1,0 +1,5 @@
+dataset 45279 rows | train 36223 | test 9056
+acc 0.9588 prec 0.9727 rec 0.9682 f1 0.9704 fpr 0.0629 | AUC 0.9922
+confusion matrix [[tn fp],[fn tp]]: [[2562, 172], [201, 6121]]
+per-source: {'FinRED': 1.0, 'PII': 0.9984, 'SQLi_synthetic': 0.9167, 'existing_corpus': 0.933}
+saved results.json + curves.npz

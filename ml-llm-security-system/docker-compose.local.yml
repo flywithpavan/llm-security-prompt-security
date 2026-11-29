@@ -1,0 +1,18 @@
+services:
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    volumes: [mongo_data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ping:1}).ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+  backend:
+    environment:
+      MONGO_URI: mongodb://mongodb:27017/llm_security
+    depends_on:
+      mongodb:
+        condition: service_healthy
+volumes:
+  mongo_data:
